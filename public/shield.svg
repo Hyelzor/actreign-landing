@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 570" fill="none">
+  <defs>
+    <linearGradient id="face" x1="180" y1="74" x2="420" y2="448" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#72d7ff"/><stop offset=".45" stop-color="#215dff"/><stop offset="1" stop-color="#081994"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#93d5ff"/><stop offset=".9" stop-color="#2454da"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <path id="body" d="M302 80Q370 122 437 139Q453 144 453 162V247Q452 368 318 442Q304 450 291 443Q171 390 171 251V153Q171 135 188 130Q241 116 279 83Q291 74 302 80Z"/>
+  </defs>
+  <ellipse cx="315" cy="285" rx="272" ry="115" transform="rotate(-21 315 285)" stroke="#a4c4f9"/>
+  <ellipse cx="315" cy="285" rx="254" ry="130" transform="rotate(36 315 285)" stroke="#fff"/>
+  <g transform="rotate(7 315 285)"><use href="#body" fill="url(#rim)" stroke="#5591fa" stroke-width="17" transform="translate(21 2)"/><use href="#body" fill="url(#face)" stroke="url(#rim)" stroke-width="12"/>
+    <path d="m219 253 52 57 111-117" stroke="#fff" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <path d="M70 401C130 483 489 337 563 218" stroke="#fff"/>
+  <circle cx="103" cy="162" r="12" fill="url(#rim)"/><circle cx="529" cy="393" r="9" fill="url(#face)"/>
+</svg>

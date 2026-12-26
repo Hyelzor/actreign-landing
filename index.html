@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7faff">
+    <meta name="description" content="Check SaaS contracts for EU Data Act and Product Liability Directive risks. Try Actreign’s free, private, browser-based terms scanner.">
+    <title>Actreign — EU compliance for SaaS teams</title>
+    <link rel="canonical" href="https://actreign.com/">
+    <link rel="icon" href="/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/src/base.css">
+    <link rel="stylesheet" href="/src/landing.css">
+    <script type="module" src="/src/landing.js"></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="Actreign home"><img src="/mark.svg" alt="" width="42" height="40"><span>actreign</span></a>
+        <nav aria-label="Main" id="navigation">
+          <a href="#how-it-works">How it works</a>
+          <a href="#scanner">Free scanner</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="account-links">
+          <a href="/login.html">Log in</a>
+          <a class="btn btn-sm btn-dark" href="/register.html">Sign up <i data-lucide="arrow-up-right"></i></a>
+          <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Open menu" type="button"><i data-lucide="menu"></i><i data-lucide="x"></i></button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="sky">
+        <div class="wrap hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><img src="/eu.svg" width="26" height="26" alt="">Built for SaaS teams</p>
+            <h1>EU compliance,<br><em class="accent">made clear.</em></h1>
+            <p class="intro">Actreign scans your contracts for EU Data Act and product liability risks, then shows you what to fix in plain English.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="/register.html">Get started free <i data-lucide="arrow-right"></i></a>
+              <a class="btn btn-soft" href="#scanner" id="sample-cta"><i data-lucide="scan-line"></i> Try a free scan</a>
+            </div>
+          </div>
+          <div class="hero-art" data-model></div>
+        </div>
+      </div>
+
+      <div class="coverage">
+        <div class="wrap highlights">
+          <div><i data-lucide="arrow-left-right"></i><div><h2>EU Data Act</h2><p>Switching fees and data exports</p></div></div>
+          <div><i data-lucide="scale"></i><div><h2>Product Liability Directive</h2><p>Disclaimers and liability limits</p></div></div>
+          <div><i data-lucide="lock-keyhole"></i><div><h2>Private by design</h2><p>Free scans stay in your browser</p></div></div>
+        </div>
+      </div>
+
+      <section class="wrap section workflow" id="how-it-works" aria-labelledby="steps-title">
+        <div class="section-heading">
+          <p class="eyebrow">How it works</p>
+          <h2 id="steps-title">From fine print to <em class="accent">clear fixes.</em></h2>
+        </div>
+        <ol class="steps">
+          <li><span>01</span><h3>Paste your terms</h3><p>Start with a clause, a full service agreement, or the sample below. No account needed.</p></li>
+          <li><span>02</span><h3>Find the wording</h3><p>Run the scan to see the exact language that triggered each flag and why it’s worth reviewing.</p></li>
+          <li><span>03</span><h3>Try a revision</h3><p>Use the review prompts to edit a clause, then scan it again before sharing it with counsel.</p></li>
+        </ol>
+        <div class="scanner" id="scanner">
+          <div class="scan-title">
+            <h2><i data-lucide="scan-line"></i>Free terms scanner</h2>
+            <span><i data-lucide="lock-keyhole"></i>Processed on this device</span>
+          </div>
+          <div class="scan-body">
+            <form id="scan-form">
+              <div class="editor-tools">
+                <label for="contract">Contract text</label>
+                <button class="link" id="sample" type="button">Load sample</button>
+              </div>
+              <textarea id="contract" required rows="9" maxlength="100000" spellcheck="false" placeholder="Paste your terms here or load a sample…" aria-describedby="scan-disclaimer"></textarea>
+              <div class="editor-actions">
+                <button type="submit" class="btn btn-primary btn-sm" disabled>Run scan <i data-lucide="arrow-right"></i></button>
+                <button id="clear" type="button" disabled>Clear</button>
+              </div>
+            </form>
+            <div class="report">
+              <div id="empty-report">
+                <i data-lucide="file-search"></i>
+                <h3>Your findings will appear here</h3>
+                <p>Run a scan for a clause-by-clause review.</p>
+              </div>
+              <div id="findings" hidden>
+                <h3 id="result-title" tabindex="-1" aria-live="polite"></h3>
+                <div id="results"></div>
+              </div>
+            </div>
+          </div>
+          <p id="scan-disclaimer">This free scan checks for common wording patterns. It isn’t legal advice or a compliance certification.</p>
+        </div>
+      </section>
+
+      <section class="plans" id="pricing" aria-labelledby="pricing-title">
+        <div class="wrap section">
+          <div class="section-heading">
+            <p class="eyebrow">Pricing</p>
+            <h2 id="pricing-title">Start with a <em class="accent">free scan.</em></h2>
+          </div>
+          <div class="tiers">
+            <article>
+              <h3>Free scanner</h3><strong>$0</strong>
+              <p>Review pasted terms in your browser, as often as you need. No account or credit card required.</p>
+              <a class="link" href="#scanner">Scan my terms <i data-lucide="arrow-right"></i></a>
+            </article>
+            <article>
+              <h3>Pro</h3><strong>Early access</strong>
+              <p>For teams that need ongoing contract reviews, clause rewrites, and reports for a product line.</p>
+              <a class="link" href="mailto:hello@actreign.com?subject=Pro%20early%20access">Ask about Pro <i data-lucide="arrow-up-right"></i></a>
+            </article>
+            <article>
+              <h3>Enterprise</h3><strong>Custom</strong>
+              <p>Planning a rollout across multiple products? Discuss procurement, data residency, and audit needs.</p>
+              <a class="link" href="mailto:hello@actreign.com?subject=Enterprise%20enquiry">Contact us <i data-lucide="arrow-up-right"></i></a>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="wrap section faq" id="faq" aria-labelledby="faq-title">
+        <div class="section-heading">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Common <em class="accent">questions.</em></h2>
+        </div>
+        <div class="questions">
+          <details><summary>What does the scanner look for?<i data-lucide="plus"></i></summary><p>It looks for six patterns: switching fees, export restrictions, deletion terms, “as is” disclaimers, liability limits, and warranty exclusions. Each match includes the wording and a suggested review question.</p></details>
+          <details><summary>Does Actreign upload my contract?<i data-lucide="plus"></i></summary><p>The free scanner on this page runs entirely in your browser. It doesn’t send your text to a server or save it to an account. Click Clear to remove it from the editor.</p></details>
+          <details><summary>Do I need to sign up?<i data-lucide="plus"></i></summary><p>No. <a href="#scanner" class="link">Try a free scan</a> with the sample or paste your own terms. Create an account if you want to use Actreign’s workspace.</p></details>
+          <details><summary>Does a clean scan mean I’m compliant?<i data-lucide="plus"></i></summary><p>No. A scan helps you find clauses to review. It can miss issues and can’t assess how your product works in practice. Ask a qualified adviser about your specific situation.</p></details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footer-inner">
+        <a class="brand" href="#top" aria-label="Actreign home"><img src="/mark.svg" alt="" width="42" height="40"><span>actreign</span></a>
+        <a href="mailto:hello@actreign.com">hello@actreign.com</a>
+        <a href="/login.html">Log in</a>
+        <a href="/register.html" class="link">Sign up <i data-lucide="arrow-up-right"></i></a>
+      </div>
+    </footer>
+  </body>
+</html>
