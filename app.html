@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f8fc">
+    <meta name="robots" content="noindex">
+    <title>Dashboard — Actreign</title>
+    <link rel="canonical" href="https://actreign.com/app">
+    <link rel="icon" href="/mark.svg" type="image/svg+xml">
+    <script>
+      try {
+        const saved = localStorage.getItem('actreign.theme');
+        document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      } catch { document.documentElement.dataset.theme = 'light'; }
+    </script>
+    <link rel="stylesheet" href="/src/base.css">
+    <link rel="stylesheet" href="/src/dashboard.css">
+    <script type="module" src="/src/dashboard.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a class="brand" href="/" aria-label="Actreign home"><img src="/mark.svg" alt="" width="42" height="40"><span>actreign</span></a>
+        <nav class="tabs" aria-label="Dashboard">
+          <a href="#overview" aria-current="page">Dashboard</a>
+          <a href="#new-scan">New scan</a>
+          <a href="#history">History</a>
+          <a href="#report">Report</a>
+          <a href="#checklist">Checklist</a>
+        </nav>
+        <div class="top-actions">
+          <label class="search">
+            <i data-lucide="search"></i>
+            <span class="sr-only">Search scans</span>
+            <input id="global-search" type="search" placeholder="Search scans" autocomplete="off">
+            <kbd aria-hidden="true">⌘K</kbd>
+          </label>
+          <div class="theme-switch" role="group" aria-label="Color theme">
+            <button type="button" data-theme-choice="light" aria-label="Light theme"><i data-lucide="sun"></i></button>
+            <button type="button" data-theme-choice="dark" aria-label="Dark theme"><i data-lucide="moon"></i></button>
+          </div>
+          <div class="profile">
+            <button type="button" id="profile-button" class="avatar-button" aria-expanded="false" aria-controls="profile-menu" aria-label="Workspace menu">
+              <span class="avatar"><i data-lucide="shield-check"></i></span><i data-lucide="chevron-down"></i>
+            </button>
+            <div id="profile-menu" class="menu" hidden>
+              <div class="menu-head">
+                <span class="avatar avatar-lg"><i data-lucide="shield-check"></i></span>
+                <div>
+                  <strong>Local workspace</strong>
+                  <p>Scans are saved in this browser</p>
+                  <span class="chip chip-green"><i data-lucide="lock-keyhole"></i>Private by design</span>
+                </div>
+              </div>
+              <a href="/"><i data-lucide="house"></i>Actreign home</a>
+              <a href="mailto:hello@actreign.com"><i data-lucide="life-buoy"></i>Help &amp; support</a>
+              <a href="/login.html"><i data-lucide="log-in"></i>Log in to your account</a>
+              <hr>
+              <button type="button" id="clear-history" class="danger"><i data-lucide="eraser"></i>Clear scan history</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="shell">
+      <section id="overview" class="welcome" aria-labelledby="greeting">
+        <svg class="stars" viewBox="0 0 240 240" aria-hidden="true"></svg>
+        <div>
+          <p class="eyebrow"><span id="today"></span><span aria-hidden="true">•</span>EU compliance overview</p>
+          <h1 id="greeting">Good <em class="accent">morning.</em></h1>
+          <p class="lede">Here’s your contract posture across the EU Product Liability Directive and Data Act.</p>
+        </div>
+        <div class="welcome-actions">
+          <button type="button" class="btn btn-soft btn-sm" id="export-all"><i data-lucide="download"></i>Export report</button>
+          <a class="btn btn-primary btn-sm" href="#new-scan" id="new-scan-cta"><i data-lucide="plus"></i>New scan</a>
+        </div>
+      </section>
+
+      <section class="kpis" aria-label="Summary">
+        <article class="kpi">
+          <header><span class="tile tile-blue"><i data-lucide="scan-line"></i></span><h2>Scans this month</h2></header>
+          <div class="kpi-value"><strong id="kpi-month">0</strong><span id="kpi-month-chip" class="chip"></span></div>
+          <div class="bars" id="kpi-month-bars" aria-hidden="true"></div>
+          <p class="kpi-foot" id="kpi-month-foot"></p>
+        </article>
+        <article class="kpi">
+          <header><span class="tile tile-red"><i data-lucide="triangle-alert"></i></span><h2>High-risk scans</h2></header>
+          <div class="kpi-value"><strong id="kpi-high">0</strong><span id="kpi-high-chip" class="chip"></span></div>
+          <p class="kpi-sub">in the last 30 days</p>
+          <p class="kpi-foot" id="kpi-high-foot"></p>
+        </article>
+        <article class="kpi">
+          <header><span class="tile tile-indigo"><i data-lucide="gauge"></i></span><h2>Avg. risk score</h2></header>
+          <div class="kpi-value"><strong id="kpi-avg">—</strong><small>/ 100</small><span id="kpi-avg-chip" class="chip"></span></div>
+          <svg class="spark" id="kpi-spark" viewBox="0 0 160 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <p class="kpi-foot" id="kpi-avg-foot"></p>
+        </article>
+        <article class="kpi">
+          <header><span class="tile tile-violet"><i data-lucide="list-checks"></i></span><h2>Data Act status</h2><a class="link kpi-link" href="#checklist">View checklist <i data-lucide="arrow-right"></i></a></header>
+          <div class="kpi-chips" id="kpi-dataact-chips"></div>
+          <p class="kpi-sub" id="kpi-dataact-sub"></p>
+          <div class="segments" id="kpi-dataact-bar" aria-hidden="true"></div>
+        </article>
+      </section>
+
+      <div class="board">
+        <div class="stack">
+          <section class="card" id="new-scan" aria-labelledby="new-scan-title">
+            <header class="card-head">
+              <div>
+                <h2 id="new-scan-title">New compliance scan</h2>
+                <p>Check a contract against the PLD and Data Act</p>
+              </div>
+              <label class="pill-select">
+                <span class="dot" aria-hidden="true"></span>
+                <span class="sr-only">Frameworks</span>
+                <select id="frameworks">
+                  <option value="pld,dataAct">PLD + Data Act</option>
+                  <option value="pld">PLD only</option>
+                  <option value="dataAct">Data Act only</option>
+                </select>
+                <i data-lucide="chevron-down"></i>
+              </label>
+            </header>
+            <form id="scan-form" class="card-body">
+              <div class="segmented" role="tablist" aria-label="Contract source">
+                <button type="button" role="tab" id="tab-paste" aria-controls="panel-paste" aria-selected="true"><i data-lucide="clipboard-paste"></i>Paste text</button>
+                <button type="button" role="tab" id="tab-upload" aria-controls="panel-upload" aria-selected="false" tabindex="-1"><i data-lucide="upload"></i>Upload file</button>
+              </div>
+              <div class="field-row">
+                <label for="contract-name">Contract name</label>
+                <input id="contract-name" type="text" maxlength="80" placeholder="e.g. MSA — Northloop v3.2" autocomplete="off">
+              </div>
+              <div role="tabpanel" id="panel-paste" aria-labelledby="tab-paste">
+                <div class="editor-label">
+                  <label for="contract">Contract text</label>
+                  <button type="button" class="link" id="sample">Load sample</button>
+                </div>
+                <textarea id="contract" rows="8" maxlength="100000" spellcheck="false" placeholder="Paste clauses or a full agreement…"></textarea>
+                <p class="counter" id="counter">0 / 100,000 characters</p>
+              </div>
+              <div role="tabpanel" id="panel-upload" aria-labelledby="tab-upload" hidden>
+                <label class="dropzone" id="dropzone">
+                  <input type="file" id="file" accept=".txt,.md,.html,.htm,.csv,text/plain,text/markdown,text/html" class="sr-only">
+                  <i data-lucide="file-up"></i>
+                  <strong>Drop a file or <span class="link">browse</span></strong>
+                  <span>Plain text, Markdown, or HTML up to 1 MB. The file is read on this device.</span>
+                </label>
+              </div>
+              <div role="alert" id="form-message"></div>
+              <footer class="card-foot">
+                <span class="note"><i data-lucide="lock-keyhole"></i>Runs on this device. Nothing is uploaded.</span>
+                <button type="submit" class="btn btn-primary btn-sm" id="run" disabled><i data-lucide="scan-line"></i>Run compliance scan</button>
+              </footer>
+            </form>
+          </section>
+
+          <section class="card" id="history" aria-labelledby="history-title">
+            <header class="card-head history-head">
+              <h2 id="history-title">Scan history <span class="count" id="history-count">0</span></h2>
+              <div class="history-tools">
+                <label class="search search-sm">
+                  <i data-lucide="search"></i>
+                  <span class="sr-only">Search contracts</span>
+                  <input id="history-search" type="search" placeholder="Search contracts…" autocomplete="off">
+                </label>
+                <label class="pill-select pill-plain">
+                  <span class="sr-only">Risk level</span>
+                  <select id="risk-filter">
+                    <option value="all">All risk</option>
+                    <option value="high">High risk</option>
+                    <option value="medium">Medium risk</option>
+                    <option value="low">Low risk</option>
+                  </select>
+                  <i data-lucide="chevron-down"></i>
+                </label>
+              </div>
+            </header>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Contract</th><th scope="col">Date</th><th scope="col">Risk score</th><th scope="col">Data Act</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+                <tbody id="history-rows"></tbody>
+              </table>
+            </div>
+            <div class="empty empty-sm" id="history-empty" hidden></div>
+            <footer class="card-foot history-foot">
+              <span id="history-showing"></span>
+              <button type="button" class="link" id="history-more" hidden></button>
+            </footer>
+          </section>
+        </div>
+
+        <section class="card report" id="report" aria-label="Scan report" tabindex="-1"></section>
+      </div>
+      <p class="disclaimer">Actreign checks for common wording patterns. It isn’t legal advice or a compliance certification.</p>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
