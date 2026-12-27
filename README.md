@@ -11,7 +11,11 @@ npm ci
 npm run dev
 ```
 
-Open `/`, `/register.html` (also `/signup`), or `/login.html`. Run `npm run build` and `npm run preview` to review the production output in `dist/`.
+Open `/`, `/register.html` (also `/signup`), `/login.html`, or `/app.html` for the compliance dashboard. Run `npm run build` and `npm run preview` to review the production output in `dist/`.
+
+## Compliance dashboard
+
+`/app.html` scans pasted or uploaded text against the same local rules, scores it, and suggests template rewrites. Scan results and short excerpts are saved in the browser’s local storage, never the full contract text, and nothing is sent to a server. It lives at its own path so it doesn’t replace the hosted `/dashboard.html`.
 
 ## Account service
 

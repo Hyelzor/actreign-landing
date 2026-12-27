@@ -10,6 +10,7 @@ export default defineConfig({
         login: resolve('login.html'),
         register: resolve('register.html'),
         signup: resolve('signup.html'),
+        app: resolve('app.html'),
       },
     },
   },
