@@ -1,0 +1,29 @@
+[data-model] { position: relative; isolation: isolate; width: 100%; aspect-ratio: 1.1; }
+[data-model]::before {
+  content: ''; position: absolute; z-index: -1; left: 20%; width: 62%; bottom: 8%; height: 11.5%;
+  background: radial-gradient(ellipse, #2151db55, #3882fa1c 45%, transparent 70%);
+  filter: blur(8px); transform: rotate(-4deg); pointer-events: none;
+}
+.sculpture {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab;
+  touch-action: pan-y pinch-zoom; user-select: none; outline-offset: -18px; border-radius: 32%;
+}
+.sculpture:active { cursor: grabbing; }
+.sculpture canvas, .sculpture img {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+}
+.model-ready .sculpture img { visibility: hidden; }
+.sculpture canvas { animation: show-model .38s ease-out; }
+@keyframes show-model { from { opacity: .5; } }
+.motion-controls {
+  display: flex; align-items: center; justify-content: center; width: fit-content; gap: 9px;
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  color: #40577d; font-size: 13px; letter-spacing: -.012em; font-weight: 510;
+}
+#model-help { display: inline-flex; align-items: center; gap: 7px; pointer-events: none; }
+#model-help .lucide { width: 17px; height: 17px; }
+.motion-toggle { display: grid; width: 34px; height: 34px; border-radius: 50%; place-items: center; color: inherit; }
+.motion-toggle::before { content: ''; position: absolute; width: 26px; height: 26px; border: 1px solid #879dc079; border-radius: 50%; }
+.motion-toggle:hover { background: #fff9; }
+.motion-toggle .lucide { width: 12px; height: 12px; fill: currentColor; stroke-width: 2; }
+.motion-toggle.paused .lucide-pause, .motion-toggle:not(.paused) .lucide-play { display: none; }

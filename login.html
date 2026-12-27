@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Log in — Actreign</title>
+    <link rel="canonical" href="https://actreign.com/login">
+    <link rel="icon" href="/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/src/base.css">
+    <link rel="stylesheet" href="/src/auth.css">
+    <script type="module" src="/src/auth.js"></script>
+  </head>
+  <body>
+    <main class="auth-layout">
+      <div class="account">
+        <header>
+          <a class="brand" href="/" aria-label="Actreign home"><img src="/mark.svg" alt="" width="42" height="40"><span>actreign</span></a>
+          <a class="back" href="/"><i data-lucide="arrow-left"></i> Back home</a>
+        </header>
+        <section aria-labelledby="page-title" class="auth-section">
+          <h1 id="page-title">Welcome <em class="accent">back.</em></h1>
+          <p class="caption">Log in to see your scans and reports.</p>
+          <a class="btn btn-soft google" href="/api/auth/google" data-hosted><img src="/google.svg" width="19" height="19" alt="">Continue with Google</a>
+          <div class="divider">or use email</div>
+          <form id="auth" method="post" action="/api/auth/login">
+            <div class="field">
+              <label for="email">Work email</label>
+              <div class="control">
+                <i data-lucide="mail"></i>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="you@company.com" autocapitalize="none" spellcheck="false" required>
+              </div>
+            </div>
+            <div class="field">
+              <div class="password-label"><label for="password">Password</label><a class="link" href="/forgot-password.html" data-hosted>Forgot password?</a></div>
+              <div class="control">
+                <i data-lucide="lock-keyhole"></i>
+                <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+                <button id="show-password" type="button" aria-label="Show password" aria-controls="password"><i data-lucide="eye"></i><i data-lucide="eye-off"></i></button>
+              </div>
+            </div>
+            <div id="verification"></div>
+            <div role="alert" id="message" tabindex="-1"></div>
+            <noscript>Enable JavaScript for the security check before continuing.</noscript>
+            <button type="submit" class="btn btn-primary" disabled><span>Log in</span><i data-lucide="arrow-right"></i></button>
+          </form>
+          <p class="switch">New to Actreign? <a class="link" href="/register.html">Sign up free</a></p>
+        </section>
+      </div>
+      <aside class="art-panel" aria-label="Interactive illustration">
+        <div data-model></div>
+        <p>EU compliance,<br><em class="accent">made clear.</em></p>
+      </aside>
+    </main>
+  </body>
+</html>

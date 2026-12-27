@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Sign up — Actreign</title>
+    <link rel="canonical" href="https://actreign.com/register">
+    <link rel="icon" href="/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/src/base.css">
+    <link rel="stylesheet" href="/src/auth.css">
+    <script type="module" src="/src/auth.js"></script>
+  </head>
+  <body>
+    <main class="auth-layout">
+      <div class="account">
+        <header>
+          <a class="brand" href="/" aria-label="Actreign home"><img src="/mark.svg" alt="" width="42" height="40"><span>actreign</span></a>
+          <a class="back" href="/"><i data-lucide="arrow-left"></i> Back home</a>
+        </header>
+        <section aria-labelledby="page-title" class="auth-section">
+          <h1 id="page-title">Create your <em class="accent">account.</em></h1>
+          <p class="caption">Use your work email to start scanning contracts.</p>
+          <a class="btn btn-soft google" href="/api/auth/google" data-hosted><img src="/google.svg" width="19" height="19" alt="">Continue with Google</a>
+          <div class="divider">or use email</div>
+          <form id="auth" method="post" action="/api/auth/register">
+            <div class="field">
+              <label for="name">Full name</label>
+              <div class="control">
+                <i data-lucide="user-round"></i>
+                <input type="text" id="name" name="name" autocomplete="name" placeholder="Alex Morgan" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="email">Work email</label>
+              <div class="control">
+                <i data-lucide="mail"></i>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="you@company.com" autocapitalize="none" spellcheck="false" required>
+              </div>
+            </div>
+            <div class="field">
+              <div class="password-label"><label for="password">Password</label></div>
+              <div class="control">
+                <i data-lucide="lock-keyhole"></i>
+                <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+                <button id="show-password" type="button" aria-label="Show password" aria-controls="password"><i data-lucide="eye"></i><i data-lucide="eye-off"></i></button>
+              </div>
+            </div>
+            <div id="verification"></div>
+            <div role="alert" id="message" tabindex="-1"></div>
+            <noscript>Enable JavaScript for the security check before continuing.</noscript>
+            <button type="submit" class="btn btn-primary" disabled><span>Create free account</span><i data-lucide="arrow-right"></i></button>
+          </form>
+          <p class="switch">Already have an account? <a class="link" href="/login.html">Log in</a></p>
+        </section>
+      </div>
+      <aside class="art-panel" aria-label="Interactive illustration">
+        <div data-model></div>
+        <p>EU compliance,<br><em class="accent">made clear.</em></p>
+      </aside>
+    </main>
+  </body>
+</html>
